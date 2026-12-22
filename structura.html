@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>STRUCTURA — Архитектурное и цифровое бюро</title>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<div class="header-wrap">
+    <header class="header">
+        <div class="logo">
+            <span class="logo-mark"></span>
+            structura
+        </div>
+        <div class="search">
+            <input type="text" placeholder="Поиск по сайту...">
+            <button>GO</button>
+        </div>
+    </header>
+</div>
+
+<!-- НАВИГАЦИЯ -->
+<div class="nav-wrap">
+    <nav class="nav">
+        <a href="#hero" class="active">Главная</a>
+        <a href="#about">О бюро</a>
+        <a href="#services">Услуги</a>
+        <a href="#projects">Проекты</a>
+        <a href="#clients">Клиенты</a>
+        <a href="#support">Поддержка</a>
+        <a href="#careers">Карьера</a>
+        <a href="#contact">Контакты</a>
+    </nav>
+</div>
+
+<!-- ЭКРАН 1: HERO -->
+<section id="hero" class="hero-screen">
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero">
+                <span class="hero-badge">Архитектура • Интерфейсы • Инженерия</span>
+                <h1>Проектируем пространства и цифровые системы</h1>
+                <p>Соединяем строгую геометрию, чистый код и функциональный дизайн для бизнеса и городской среды.</p>
+                <div class="btn-group">
+                    <a href="#projects" class="btn btn-primary">Смотреть проекты</a>
+                    <a href="#about" class="btn btn-outline">О бюро</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="blueprint-box">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ЭКРАН 2: ПРИНЦИПЫ + О БЮРО -->
+<section id="about" class="screen-section screen-alt">
+    <div class="container">
+        <div class="pillars">
+            <div class="pillar active"><span class="num">1</span><span>Концепция и бриф</span></div>
+            <div class="pillar"><span class="num">2</span><span>3D и прототип</span></div>
+            <div class="pillar"><span class="num">3</span><span>Технический проект</span></div>
+            <div class="pillar"><span class="num">4</span><span>Запуск и сервис</span></div>
+        </div>
+
+        <div class="section-title">О бюро Structura</div>
+        <div class="row-two">
+            <div class="about-box">
+                <div class="placeholder-img">01</div>
+                <div>
+                    <p>Structura — независимое бюро, объединяющее архитекторов, UI/UX дизайнеров и фронтенд-инженеров. Мы создаём физические и цифровые среды по единым принципам модульной сетки.</p>
+                    <p>Наш подход строится на прозрачности процессов, точном расчёте нагрузок и внимании к деталям.</p>
+                    <a href="#projects" class="read-more">Подробнее</a>
+                </div>
+            </div>
+
+            <div class="ceo-box">
+                <div class="placeholder-img">CEO</div>
+                <div>
+                    <p>«Хороший интерфейс, как и здание, выдерживает проверку временем, если в его основе лежит ясная структура и отсутствие лишнего декора».</p>
+                    <strong style="color:#555; font-style:normal;">Алексей Воронов, основатель Structura</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card"><strong>140+</strong><span>Реализованных проектов</span></div>
+            <div class="stat-card"><strong>12</strong><span>Лет на рынке</span></div>
+            <div class="stat-card"><strong>38</strong><span>Специалистов в штате</span></div>
+            <div class="stat-card"><strong>24/7</strong><span>Мониторинг систем</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ЭКРАН 3: УСЛУГИ / КОМАНДА / ПОДДЕРЖКА -->
+<section id="services" class="screen-section">
+    <div class="container">
+        <div class="section-title">Направления работы</div>
+        <div class="row-three">
+            <div class="col">
+                <h4 style="color:#555; margin-bottom:8px; text-transform:uppercase;">Услуги</h4>
+                <p>Проектирование коммерческих и частных пространств, разработка корпоративных порталов, дизайн-систем и высоконагруженных веб-интерфейсов.</p>
+                <p>Ведём проект от эскиза и прототипа до передачи рабочей документации и вёрстки.</p>
+                <a href="#contact" class="read-more">Обсудить задачу</a>
+            </div>
+
+            <div class="col" id="careers">
+                <h4 style="color:#555; margin-bottom:8px; text-transform:uppercase;">Наша команда</h4>
+                <div class="team-item">
+                    <div class="avatar"></div>
+                    <div>
+                        <h4>Ирина Соколова</h4>
+                        <p>Ведущий архитектор, 10 лет практики в модульных зданиях.</p>
+                    </div>
+                </div>
+                <div class="team-item">
+                    <div class="avatar"></div>
+                    <div>
+                        <h4>Дмитрий Лебедев</h4>
+                        <p>Руководитель фронтенд-направления, CSS Grid и дизайн-системы.</p>
+                    </div>
+                </div>
+                <div class="team-item">
+                    <div class="avatar"></div>
+                    <div>
+                        <h4>Мария Ким</h4>
+                        <p>UX-исследователь, тестирование прототипов и аналитика.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col" id="support">
+                <h4 style="color:#555; margin-bottom:8px; text-transform:uppercase;">27/7/365 Поддержка</h4>
+                <p>После сдачи объекта или запуска сайта мы остаёмся на связи: обновляем контент, следим за доступностью серверов и адаптируем интерфейсы под новые устройства.</p>
+                <p>Среднее время реакции дежурной смены — менее 15 минут.</p>
+                <a href="#contact" class="read-more">Регламент SLA</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ЭКРАН 4: ПОРТФОЛИО -->
+<section id="projects" class="screen-section screen-alt">
+    <div class="container">
+        <div class="section-title">Избранные проекты</div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-thumb"></div>
+                <div class="project-body">
+                    <div>
+                        <h4>Квартал «Северный»</h4>
+                        <p>Концепция малоэтажной застройки с интеграцией общественных пространств.</p>
+                    </div>
+                    <span class="project-tag">Архитектура</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-thumb"></div>
+                <div class="project-body">
+                    <div>
+                        <h4>Портал GridBank</h4>
+                        <p>Личный кабинет и дизайн-система для финансового сервиса.</p>
+                    </div>
+                    <span class="project-tag">Web / UI</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-thumb"></div>
+                <div class="project-body">
+                    <div>
+                        <h4>Павильон «Медиа»</h4>
+                        <p>Выставочный модуль из переработанных панелей и алюминия.</p>
+                    </div>
+                    <span class="project-tag">Инженерия</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-thumb"></div>
+                <div class="project-body">
+                    <div>
+                        <h4>Логистический хаб</h4>
+                        <p>Интерактивная карта складов и система трекинга поставок.</p>
+                    </div>
+                    <span class="project-tag">Digital</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-thumb"></div>
+                <div class="project-body">
+                    <div>
+                        <h4>Офис «Куб»</h4>
+                        <p>Реновация промышленного этажа под гибридный офис.</p>
+                    </div>
+                    <span class="project-tag">Интерьер</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-thumb"></div>
+                <div class="project-body">
+                    <div>
+                        <h4>Бренд-платформа Lumen</h4>
+                        <p>Единый визуальный стиль и библиотека компонентов.</p>
+                    </div>
+                    <span class="project-tag">Брендинг</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ЭКРАН 5: КЛИЕНТЫ + CTA -->
+<section id="clients" class="screen-section">
+    <div class="container">
+        <div class="section-title">Наши клиенты</div>
+        <div class="clients-logos">
+            <div class="client-logo">⬢</div>
+            <div class="client-logo">✿</div>
+            <div class="client-logo">NORD</div>
+            <div class="client-logo">⬟</div>
+            <div class="client-logo">LUMEN</div>
+            <div class="client-logo">●</div>
+            <div class="client-logo">GRID</div>
+        </div>
+
+        <div class="cta-banner" id="contact">
+            <div>
+                <h2>Готовы обсудить ваш проект?</h2>
+                <p>Оставьте заявку — подготовим предварительную оценку и структуру работ в течение двух дней.</p>
+            </div>
+            <div>
+                <a href="#!" class="btn btn-primary">Написать нам</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ПОДВАЛ -->
+<footer class="footer">
+    <div>
+        <h3>Лента новостей</h3>
+        <p style="font-size:11px; margin-bottom:6px;">24 ноября</p>
+        <p>Открыли обновлённую студию прототипирования и лабораторию CSS Grid в Санкт-Петербурге.</p>
+    </div>
+    <div>
+        <h3>Карта сайта</h3>
+        <div class="sitemap">
+            <a href="#hero">Главная</a><a href="#about">О бюро</a>
+            <a href="#services">Услуги</a><a href="#projects">Проекты</a>
+            <a href="#clients">Клиенты</a><a href="#contact">Контакты</a>
+        </div>
+    </div>
+    <div>
+        <h3>Соцсети</h3>
+        <div class="socials">
+            <a href="#" class="social-icon social-icon--tw" aria-label="Twitter"></a>
+            <a href="#" class="social-icon social-icon--fb" aria-label="Facebook"></a>
+            <a href="#" class="social-icon social-icon--gp" aria-label="Google Plus"></a>
+            <a href="#" class="social-icon social-icon--v" aria-label="Vimeo"></a>
+            <a href="#" class="social-icon social-icon--yt" aria-label="YouTube"></a>
+            <a href="#" class="social-icon social-icon--rss" aria-label="RSS"></a>
+        </div>
+    </div>
+    <div class="footer-logo">
+        <span class="logo-mark" style="color:#bbb;"></span> structura
+        <small>© 2026 Structura Bureau. Учебный проект.</small>
+    </div>
+</footer>
+
+</body>
+</html>
