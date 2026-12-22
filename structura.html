@@ -3,21 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEMA GRID — Кинотеатр нового формата</title>
+
+    <!-- Шрифты Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Иконки Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Основные стили -->
     <link rel="stylesheet" href="style.css">
-    <title>STRUCTURA — Архитектурное и цифровое бюро</title>
 </head>
 <body>
 
 <!-- ШАПКА -->
 <div class="header-wrap">
     <header class="header">
-        <div class="logo">
-            <span class="logo-mark"></span>
-            structura
-        </div>
-        <div class="search">
-            <input type="text" placeholder="Поиск по сайту...">
-            <button>GO</button>
+        <a href="#hero" class="logo">
+            <span class="logo-mark" aria-hidden="true"></span>
+            cinema grid
+        </a>
+
+        <div class="header-right">
+            <div class="city-select">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Москва</span>
+            </div>
+            <div class="search">
+                <input type="text" placeholder="Поиск фильма...">
+                <button type="button" aria-label="Найти"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
         </div>
     </header>
 </div>
@@ -26,222 +43,400 @@
 <div class="nav-wrap">
     <nav class="nav">
         <a href="#hero" class="active">Главная</a>
-        <a href="#about">О бюро</a>
-        <a href="#services">Услуги</a>
-        <a href="#projects">Проекты</a>
-        <a href="#clients">Клиенты</a>
-        <a href="#support">Поддержка</a>
-        <a href="#careers">Карьера</a>
+        <a href="#movies">Афиша</a>
+        <a href="#schedule">Расписание</a>
+        <a href="#halls">Залы</a>
+        <a href="#about">О кинотеатре</a>
+        <a href="#bar">Кинобар</a>
+        <a href="#events">События</a>
         <a href="#contact">Контакты</a>
     </nav>
 </div>
 
 <!-- ЭКРАН 1: HERO -->
 <section id="hero" class="hero-screen">
-    <div class="container">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
         <div class="hero-grid">
-            <div class="hero">
-                <span class="hero-badge">Архитектура • Интерфейсы • Инженерия</span>
-                <h1>Проектируем пространства и цифровые системы</h1>
-                <p>Соединяем строгую геометрию, чистый код и функциональный дизайн для бизнеса и городской среды.</p>
+            <div class="hero-text">
+                <span class="hero-badge"><i class="fa-solid fa-film"></i> IMAX Laser • Dolby Atmos • 4K</span>
+                <h1>Кино, каким оно должно быть</h1>
+                <p>Восемь залов с панорамным звуком, кожаные реклайнеры, авторский кинобар и премьеры раньше официального проката.</p>
                 <div class="btn-group">
-                    <a href="#projects" class="btn btn-primary">Смотреть проекты</a>
-                    <a href="#about" class="btn btn-outline">О бюро</a>
+                    <a href="#movies" class="btn btn-primary"><i class="fa-solid fa-ticket"></i> Купить билет</a>
+                    <a href="#schedule" class="btn btn-outline"><i class="fa-regular fa-clock"></i> Расписание сеансов</a>
                 </div>
             </div>
-            <div class="hero-visual">
-                <div class="blueprint-box">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
+
+            <div class="hero-poster">
+                <div class="poster-badge">Премьера недели</div>
+                <div class="poster-inner">
+                    <span class="poster-rating"><i class="fa-solid fa-star"></i> 9.1</span>
+                    <h3>DUNE: PART THREE</h3>
+                    <p>Фантастика • 2026 • 2ч 45м</p>
+                    <a href="#movies" class="poster-link">Смотреть сеансы <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ЭКРАН 2: ПРИНЦИПЫ + О БЮРО -->
-<section id="about" class="screen-section screen-alt">
+<!-- ПОЛОСА ПРЕИМУЩЕСТВ (4 КОЛОНКИ) -->
+<div class="pillars-wrap">
     <div class="container">
         <div class="pillars">
-            <div class="pillar active"><span class="num">1</span><span>Концепция и бриф</span></div>
-            <div class="pillar"><span class="num">2</span><span>3D и прототип</span></div>
-            <div class="pillar"><span class="num">3</span><span>Технический проект</span></div>
-            <div class="pillar"><span class="num">4</span><span>Запуск и сервис</span></div>
+            <div class="pillar active">
+                <span class="num">1</span>
+                <span>Лазерная проекция 4K</span>
+            </div>
+            <div class="pillar">
+                <span class="num">2</span>
+                <span>Звук Dolby Atmos</span>
+            </div>
+            <div class="pillar">
+                <span class="num">3</span>
+                <span>Кресла-реклайнеры</span>
+            </div>
+            <div class="pillar">
+                <span class="num">4</span>
+                <span>Кинобар 24/7</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ЭКРАН 2: АФИША / ФИЛЬМЫ -->
+<section id="movies" class="screen-section">
+    <div class="container">
+        <div class="section-title">Афиша и премьеры</div>
+
+        <div class="movies-grid">
+            <!-- Карточка 1 -->
+            <article class="movie-card">
+                <div class="movie-poster poster-1">
+                    <span class="movie-status">В прокате</span>
+                    <span class="movie-rating"><i class="fa-solid fa-star"></i> 9.1</span>
+                </div>
+                <div class="movie-body">
+                    <div>
+                        <h3>Дюна: Часть третья</h3>
+                        <p class="movie-meta"><i class="fa-solid fa-clapperboard"></i> Фантастика • 2ч 45м</p>
+                        <p>Завершение эпической саги о планете Арракис и борьбе за будущее человечества.</p>
+                    </div>
+                    <div class="movie-footer">
+                        <span class="age">16+</span>
+                        <a href="#schedule" class="btn btn-sm btn-primary">Сеансы</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Карточка 2 -->
+            <article class="movie-card">
+                <div class="movie-poster poster-2">
+                    <span class="movie-status">Премьера</span>
+                    <span class="movie-rating"><i class="fa-solid fa-star"></i> 9.3</span>
+                </div>
+                <div class="movie-body">
+                    <div>
+                        <h3>Побег из шоушенка</h3>
+                        <p class="movie-meta"><i class="fa-solid fa-clapperboard"></i> Драма • 2ч 22м</p>
+                        <p>Невинно осуждённый банкир находит в тюрьме верного друга и годами готовит побег.</p>
+                    </div>
+                    <div class="movie-footer">
+                        <span class="age">16+</span>
+                        <a href="#schedule" class="btn btn-sm btn-primary">Сеансы</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Карточка 3 -->
+            <article class="movie-card">
+                <div class="movie-poster poster-3">
+                    <span class="movie-status">В прокате</span>
+                    <span class="movie-rating"><i class="fa-solid fa-star"></i> 9.1</span>
+                </div>
+                <div class="movie-body">
+                    <div>
+                        <h3>Зелёная миля</h3>
+                        <p class="movie-meta"><i class="fa-solid fa-clapperboard"></i> Драма • 3ч 09м</p>
+                        <p>Надзиратель тюрьмы смертников узнаёт, что невинно осуждённый гигант обладает чудесным даром исцеления.</p>
+                    </div>
+                    <div class="movie-footer">
+                        <span class="age">16+</span>
+                        <a href="#schedule" class="btn btn-sm btn-primary">Сеансы</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Карточка 4 -->
+            <article class="movie-card">
+                <div class="movie-poster poster-4">
+                    <span class="movie-status">Киноклуб</span>
+                    <span class="movie-rating"><i class="fa-solid fa-star"></i> 8.6</span>
+                </div>
+                <div class="movie-body">
+                    <div>
+                        <h3>Унесённые призраками</h3>
+                        <p class="movie-meta"><i class="fa-solid fa-clapperboard"></i> Семейный мультфильм • 2ч 05м</p>
+                        <p>Девочка попадает в мир духов и работает на ведьму, спасая родителей.</p>
+                    </div>
+                    <div class="movie-footer">
+                        <span class="age">12+</span>
+                        <a href="#schedule" class="btn btn-sm btn-primary">Сеансы</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Карточка 5 -->
+            <article class="movie-card">
+                <div class="movie-poster poster-5">
+                    <span class="movie-status">В прокате</span>
+                    <span class="movie-rating"><i class="fa-solid fa-star"></i> 8.7</span>
+                </div>
+                <div class="movie-body">
+                    <div>
+                        <h3>Интерстеллар</h3>
+                        <p class="movie-meta"><i class="fa-solid fa-clapperboard"></i> Научная фантастика • 2ч 49м</p>
+                        <p>Бывший пилот оставляет детей на погибающей Земле и отправляется искать человечеству новый дом.</p>
+                    </div>
+                    <div class="movie-footer">
+                        <span class="age">16+</span>
+                        <a href="#schedule" class="btn btn-sm btn-primary">Сеансы</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Карточка 6 -->
+            <article class="movie-card">
+                <div class="movie-poster poster-6">
+                    <span class="movie-status">Арт-хаус</span>
+                    <span class="movie-rating"><i class="fa-solid fa-star"></i> 8.3</span>
+                </div>
+                <div class="movie-body">
+                    <div>
+                        <h3>Одиссея</h3>
+                        <p class="movie-meta"><i class="fa-solid fa-clapperboard"></i> Мифологический эпос • 2ч 53м</p>
+                        <p>Царь Итаки борется с богами и чудовищами, пытаясь вернуться домой после войны.</p>
+                    </div>
+                    <div class="movie-footer">
+                        <span class="age">18+</span>
+                        <a href="#schedule" class="btn btn-sm btn-primary">Сеансы</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ЭКРАН 3: РАСПИСАНИЕ + ЗАЛЫ -->
+<section id="schedule" class="screen-section screen-alt">
+    <div class="container">
+        <div class="section-title">Расписание на сегодня</div>
+
+        <div class="schedule-table">
+            <div class="schedule-head">
+                <span>Фильм</span>
+                <span>Зал</span>
+                <span>Формат</span>
+                <span>Начало</span>
+                <span>Цена</span>
+                <span></span>
+            </div>
+
+            <div class="schedule-row">
+                <strong>Дюна: Часть третья</strong>
+                <span>Зал 1</span>
+                <span><i class="fa-solid fa-video"></i> IMAX Laser</span>
+                <span>12:30 • 16:45 • 21:00</span>
+                <span class="price">650 ₽</span>
+                <a href="#contact" class="btn btn-sm btn-primary">Выбрать</a>
+            </div>
+
+            <div class="schedule-row">
+                <strong>Одержимость: Неон</strong>
+                <span>Зал 2</span>
+                <span><i class="fa-solid fa-volume-high"></i> Dolby Atmos</span>
+                <span>14:10 • 18:20 • 22:15</span>
+                <span class="price">580 ₽</span>
+                <a href="#contact" class="btn btn-sm btn-primary">Выбрать</a>
+            </div>
+
+            <div class="schedule-row">
+                <strong>Северный ветер</strong>
+                <span>Зал 3</span>
+                <span><i class="fa-solid fa-couch"></i> VIP Lounge</span>
+                <span>11:50 • 15:40 • 19:30</span>
+                <span class="price">720 ₽</span>
+                <a href="#contact" class="btn btn-sm btn-primary">Выбрать</a>
+            </div>
+
+            <div class="schedule-row">
+                <strong>Космос 1999</strong>
+                <span>Зал 4</span>
+                <span><i class="fa-solid fa-film"></i> 4K Restored</span>
+                <span>20:00 (единственный сеанс)</span>
+                <span class="price">490 ₽</span>
+                <a href="#contact" class="btn btn-sm btn-primary">Выбрать</a>
+            </div>
         </div>
 
-        <div class="section-title">О бюро Structura</div>
+        <!-- Блок про залы -->
+        <div id="halls" class="halls-grid">
+            <div class="hall-card">
+                <i class="fa-solid fa-tv hall-icon"></i>
+                <h4>IMAX Laser</h4>
+                <p>Экран высотой с 5-этажный дом, лазерная проекция и 12-канальный звук.</p>
+            </div>
+            <div class="hall-card">
+                <i class="fa-solid fa-couch hall-icon"></i>
+                <h4>VIP Lounge</h4>
+                <p>Широкие кресла с подогревом, столик для напитков и официант по вызову.</p>
+            </div>
+            <div class="hall-card">
+                <i class="fa-solid fa-wine-glass-empty hall-icon"></i>
+                <h4>Bar Cinema</h4>
+                <p>Авторские коктейли, крафтовое пиво и снеки прямо к началу сеанса.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ЭКРАН 4: О КИНОТЕАТРЕ + СТАТИСТИКА -->
+<section id="about" class="screen-section">
+    <div class="container">
+        <div class="section-title">О кинотеатре Cinema Grid</div>
+
         <div class="row-two">
             <div class="about-box">
-                <div class="placeholder-img">01</div>
+                <div class="placeholder-img">8</div>
                 <div>
-                    <p>Structura — независимое бюро, объединяющее архитекторов, UI/UX дизайнеров и фронтенд-инженеров. Мы создаём физические и цифровые среды по единым принципам модульной сетки.</p>
-                    <p>Наш подход строится на прозрачности процессов, точном расчёте нагрузок и внимании к деталям.</p>
-                    <a href="#projects" class="read-more">Подробнее</a>
+                    <p>Cinema Grid — независимый мультиплекс нового поколения. Мы отказались от шумных торговых центров в пользу камерного пространства с продуманной акустикой и панорамным фойе.</p>
+                    <p>В репертуаре — громкие мировые премьеры, ретроспективы классики и закрытые показы фестивального кино.</p>
+                    <a href="#contact" class="read-more">Забронировать зал</a>
                 </div>
             </div>
 
             <div class="ceo-box">
                 <div class="placeholder-img">CEO</div>
                 <div>
-                    <p>«Хороший интерфейс, как и здание, выдерживает проверку временем, если в его основе лежит ясная структура и отсутствие лишнего декора».</p>
-                    <strong style="color:#555; font-style:normal;">Алексей Воронов, основатель Structura</strong>
+                    <p>«Кино — это коллективный опыт. Мы построили кинотеатр так, чтобы каждый кадр, каждый звук и каждый вдох в зале работали на историю на экране».</p>
+                    <strong>Артём Белов, управляющий сети Cinema Grid</strong>
                 </div>
             </div>
         </div>
 
         <div class="stats-grid">
-            <div class="stat-card"><strong>140+</strong><span>Реализованных проектов</span></div>
-            <div class="stat-card"><strong>12</strong><span>Лет на рынке</span></div>
-            <div class="stat-card"><strong>38</strong><span>Специалистов в штате</span></div>
-            <div class="stat-card"><strong>24/7</strong><span>Мониторинг систем</span></div>
-        </div>
-    </div>
-</section>
-
-<!-- ЭКРАН 3: УСЛУГИ / КОМАНДА / ПОДДЕРЖКА -->
-<section id="services" class="screen-section">
-    <div class="container">
-        <div class="section-title">Направления работы</div>
-        <div class="row-three">
-            <div class="col">
-                <h4 style="color:#555; margin-bottom:8px; text-transform:uppercase;">Услуги</h4>
-                <p>Проектирование коммерческих и частных пространств, разработка корпоративных порталов, дизайн-систем и высоконагруженных веб-интерфейсов.</p>
-                <p>Ведём проект от эскиза и прототипа до передачи рабочей документации и вёрстки.</p>
-                <a href="#contact" class="read-more">Обсудить задачу</a>
+            <div class="stat-card">
+                <strong>8</strong>
+                <span>Премиальных залов</span>
             </div>
-
-            <div class="col" id="careers">
-                <h4 style="color:#555; margin-bottom:8px; text-transform:uppercase;">Наша команда</h4>
-                <div class="team-item">
-                    <div class="avatar"></div>
-                    <div>
-                        <h4>Ирина Соколова</h4>
-                        <p>Ведущий архитектор, 10 лет практики в модульных зданиях.</p>
-                    </div>
-                </div>
-                <div class="team-item">
-                    <div class="avatar"></div>
-                    <div>
-                        <h4>Дмитрий Лебедев</h4>
-                        <p>Руководитель фронтенд-направления, CSS Grid и дизайн-системы.</p>
-                    </div>
-                </div>
-                <div class="team-item">
-                    <div class="avatar"></div>
-                    <div>
-                        <h4>Мария Ким</h4>
-                        <p>UX-исследователь, тестирование прототипов и аналитика.</p>
-                    </div>
-                </div>
+            <div class="stat-card">
+                <strong>1 240</strong>
+                <span>Кресел-реклайнеров</span>
             </div>
-
-            <div class="col" id="support">
-                <h4 style="color:#555; margin-bottom:8px; text-transform:uppercase;">27/7/365 Поддержка</h4>
-                <p>После сдачи объекта или запуска сайта мы остаёмся на связи: обновляем контент, следим за доступностью серверов и адаптируем интерфейсы под новые устройства.</p>
-                <p>Среднее время реакции дежурной смены — менее 15 минут.</p>
-                <a href="#contact" class="read-more">Регламент SLA</a>
+            <div class="stat-card">
+                <strong>45</strong>
+                <span>Премьер в месяц</span>
+            </div>
+            <div class="stat-card">
+                <strong>4.9</strong>
+                <span>Рейтинг зрителей</span>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ЭКРАН 4: ПОРТФОЛИО -->
-<section id="projects" class="screen-section screen-alt">
+<!-- ЭКРАН 5: КИНОБАР + СОБЫТИЯ -->
+<section id="bar" class="screen-section screen-alt">
     <div class="container">
-        <div class="section-title">Избранные проекты</div>
-        <div class="projects-grid">
-            <div class="project-card">
-                <div class="project-thumb"></div>
-                <div class="project-body">
-                    <div>
-                        <h4>Квартал «Северный»</h4>
-                        <p>Концепция малоэтажной застройки с интеграцией общественных пространств.</p>
-                    </div>
-                    <span class="project-tag">Архитектура</span>
+        <div class="section-title">Кинобар и события</div>
+
+        <div class="bar-grid">
+            <div class="bar-image">
+                <span class="bar-tag"><i class="fa-solid fa-burger"></i> Свежая кухня</span>
+            </div>
+            <div class="bar-info">
+                <h3>Попкорн, коктейли и кофе до последнего сеанса</h3>
+                <p>В нашем кинобаре три вида попкорна (классический, карамельный, трюфельный), авторские лимонады и горячие сэндвичи. Заказ можно оформить заранее в приложении и забрать без очереди.</p>
+                <ul class="bar-list">
+                    <li><i class="fa-solid fa-check"></i> Комбо «Премьера»: большой попкорн + 2 напитка — 590 ₽</li>
+                    <li><i class="fa-solid fa-check"></i> Крафтовые коктейли для вечерних сеансов 18+</li>
+                    <li><i class="fa-solid fa-check"></i> Доставка прямо к креслу в VIP-залах</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-mug-hot"></i> Посмотреть меню</a>
+            </div>
+        </div>
+
+        <!-- События -->
+        <div id="events" class="events-grid">
+            <div class="event-card">
+                <div class="event-date"><strong>28</strong><span>НОЯ</span></div>
+                <div>
+                    <h4>Ночь классики: Кубрик в 4K</h4>
+                    <p>Три фильма подряд с лекцией кинокритика перед началом в Зале 1.</p>
                 </div>
             </div>
-
-            <div class="project-card">
-                <div class="project-thumb"></div>
-                <div class="project-body">
-                    <div>
-                        <h4>Портал GridBank</h4>
-                        <p>Личный кабинет и дизайн-система для финансового сервиса.</p>
-                    </div>
-                    <span class="project-tag">Web / UI</span>
+            <div class="event-card">
+                <div class="event-date"><strong>04</strong><span>ДЕК</span></div>
+                <div>
+                    <h4>Закрытая премьера «Неон»</h4>
+                    <p>Встреча со съёмочной группой и сессия вопросов после показа.</p>
                 </div>
             </div>
-
-            <div class="project-card">
-                <div class="project-thumb"></div>
-                <div class="project-body">
-                    <div>
-                        <h4>Павильон «Медиа»</h4>
-                        <p>Выставочный модуль из переработанных панелей и алюминия.</p>
-                    </div>
-                    <span class="project-tag">Инженерия</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-thumb"></div>
-                <div class="project-body">
-                    <div>
-                        <h4>Логистический хаб</h4>
-                        <p>Интерактивная карта складов и система трекинга поставок.</p>
-                    </div>
-                    <span class="project-tag">Digital</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-thumb"></div>
-                <div class="project-body">
-                    <div>
-                        <h4>Офис «Куб»</h4>
-                        <p>Реновация промышленного этажа под гибридный офис.</p>
-                    </div>
-                    <span class="project-tag">Интерьер</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-thumb"></div>
-                <div class="project-body">
-                    <div>
-                        <h4>Бренд-платформа Lumen</h4>
-                        <p>Единый визуальный стиль и библиотека компонентов.</p>
-                    </div>
-                    <span class="project-tag">Брендинг</span>
+            <div class="event-card">
+                <div class="event-date"><strong>12</strong><span>ДЕК</span></div>
+                <div>
+                    <h4>Детский утренник + мультмарафон</h4>
+                    <p>Анимационные короткометражки и мастер-класс по рисованию героев.</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ЭКРАН 5: КЛИЕНТЫ + CTA -->
-<section id="clients" class="screen-section">
+<!-- ЭКРАН 6: CTA + КОНТАКТЫ -->
+<section id="contact" class="screen-section">
     <div class="container">
-        <div class="section-title">Наши клиенты</div>
-        <div class="clients-logos">
-            <div class="client-logo">⬢</div>
-            <div class="client-logo">✿</div>
-            <div class="client-logo">NORD</div>
-            <div class="client-logo">⬟</div>
-            <div class="client-logo">LUMEN</div>
-            <div class="client-logo">●</div>
-            <div class="client-logo">GRID</div>
-        </div>
+        <div class="section-title">Билеты и контакты</div>
 
-        <div class="cta-banner" id="contact">
+        <div class="cta-banner">
             <div>
-                <h2>Готовы обсудить ваш проект?</h2>
-                <p>Оставьте заявку — подготовим предварительную оценку и структуру работ в течение двух дней.</p>
+                <h2>Забронируйте лучшие места онлайн</h2>
+                <p>Оплата картой, возврат до начала сеанса, электронный билет с QR-кодом на почте.</p>
             </div>
             <div>
-                <a href="#!" class="btn btn-primary">Написать нам</a>
+                <a href="#!" class="btn btn-primary"><i class="fa-solid fa-ticket"></i> Оформить билет</a>
+            </div>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <h4>Адрес</h4>
+                    <p>Москва, ул. Кинематографистов, 14</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <h4>Телефон</h4>
+                    <p>+7 (495) 000-00-00</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fa-regular fa-clock"></i>
+                <div>
+                    <h4>Режим работы</h4>
+                    <p>Ежедневно с 10:00 до 02:00</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <h4>Почта</h4>
+                    <p>hello@cinemagrid.example</p>
+                </div>
             </div>
         </div>
     </div>
@@ -250,32 +445,31 @@
 <!-- ПОДВАЛ -->
 <footer class="footer">
     <div>
-        <h3>Лента новостей</h3>
-        <p style="font-size:11px; margin-bottom:6px;">24 ноября</p>
-        <p>Открыли обновлённую студию прототипирования и лабораторию CSS Grid в Санкт-Петербурге.</p>
+        <h3>Кинолента</h3>
+        <p class="footer-date">24 ноября</p>
+        <p>Открыли предзаказ билетов на декабрьские премьеры и расширили меню кинобара.</p>
     </div>
     <div>
         <h3>Карта сайта</h3>
         <div class="sitemap">
-            <a href="#hero">Главная</a><a href="#about">О бюро</a>
-            <a href="#services">Услуги</a><a href="#projects">Проекты</a>
-            <a href="#clients">Клиенты</a><a href="#contact">Контакты</a>
+            <a href="#hero">Главная</a><a href="#movies">Афиша</a>
+            <a href="#schedule">Расписание</a><a href="#halls">Залы</a>
+            <a href="#about">О кинотеатре</a><a href="#contact">Контакты</a>
         </div>
     </div>
     <div>
         <h3>Соцсети</h3>
         <div class="socials">
             <a href="#" class="social-icon social-icon--tw" aria-label="Twitter"></a>
-            <a href="#" class="social-icon social-icon--fb" aria-label="Facebook"></a>
-            <a href="#" class="social-icon social-icon--gp" aria-label="Google Plus"></a>
-            <a href="#" class="social-icon social-icon--v" aria-label="Vimeo"></a>
+            <a href="#" class="social-icon social-icon--vk" aria-label="VK"></a>
+            <a href="#" class="social-icon social-icon--tg" aria-label="Telegram"></a>
             <a href="#" class="social-icon social-icon--yt" aria-label="YouTube"></a>
             <a href="#" class="social-icon social-icon--rss" aria-label="RSS"></a>
         </div>
     </div>
     <div class="footer-logo">
-        <span class="logo-mark" style="color:#bbb;"></span> structura
-        <small>© 2026 Structura Bureau. Учебный проект.</small>
+        <span class="logo-mark" style="color:#bbb;" aria-hidden="true"></span> cinema grid
+        <small>© 2026 Cinema Grid. Учебный проект.</small>
     </div>
 </footer>
 
