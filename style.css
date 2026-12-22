@@ -1,0 +1,690 @@
+/* ===== БАЗА ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #777;
+    background: #fff;
+}
+
+a {
+    color: #777;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #33c1e8;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ===== ОБЩИЙ КОНТЕЙНЕР ===== */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+/* ===== ЗАГОЛОВКИ СЕКЦИЙ ===== */
+.section-title {
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-title::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #33c1e8;
+    flex-shrink: 0;
+}
+
+.section-title::after {
+    content: "";
+    flex: 1;
+    height: 18px;
+    margin-left: 1px;
+    background: repeating-linear-gradient(
+        -45deg,
+        #ddd 0px,
+        #ddd 1px,
+        transparent 1.5px,
+        transparent 3px
+    );
+}
+
+/* ===== ШАПКА ===== */
+.header-wrap {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 18px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 22px;
+    color: #777;
+    letter-spacing: -1px;
+    font-weight: bold;
+}
+
+.logo-mark {
+    position: relative;
+    display: inline-block;
+    width: 24px;
+    height: 21px;
+    color: #33c1e8;
+    flex-shrink: 0;
+}
+
+/* Верхний круг */
+.logo-mark::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Два нижних круга (левый + правый) */
+.logo-mark::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 14px 0 0 0 currentColor;
+}
+
+.search {
+    display: flex;
+    border: 1px solid #e0e0e0;
+}
+
+.search input {
+    border: none;
+    padding: 8px 12px;
+    width: 180px;
+    font-size: 12px;
+    outline: none;
+}
+
+.search button {
+    background: #33c1e8;
+    border: none;
+    color: #fff;
+    padding: 0 14px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* ===== НАВИГАЦИЯ ===== */
+.nav-wrap {
+    background: #f3f3f3;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+}
+
+.nav a {
+    text-align: center;
+    padding: 12px 5px;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #777;
+    border-right: 1px solid #e5e5e5;
+    font-weight: bold;
+}
+
+.nav a:last-child {
+    border-right: none;
+}
+
+.nav a.active,
+.nav a:hover {
+    background: #33c1e8;
+    color: #fff;
+}
+
+/* ===== ЭКРАН 1: HERO ===== */
+.hero-screen {
+    min-height: calc(100vh - 115px);
+    display: grid;
+    align-items: center;
+    background: #f9f9f9;
+    border-bottom: 1px solid #eaeaea;
+    padding: 40px 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: #e5e5e5;
+    color: #555;
+    padding: 4px 10px;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    font-weight: normal;
+    text-transform: uppercase;
+    color: #555;
+    letter-spacing: 1px;
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 15px;
+    color: #888;
+    margin-bottom: 25px;
+    max-width: 480px;
+}
+
+.btn-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background: #33c1e8;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #22a8ce;
+    color: #fff;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #ccc;
+    color: #555;
+}
+
+.btn-outline:hover {
+    border-color: #33c1e8;
+    color: #33c1e8;
+}
+
+.hero-visual {
+    background: #e5e5e5;
+    height: 380px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #d5d5d5;
+    display: grid;
+    place-items: center;
+}
+
+.hero-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#d5d5d5 1px, transparent 1px),
+        linear-gradient(90deg, #d5d5d5 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.6;
+}
+
+.blueprint-box {
+    position: relative;
+    z-index: 2;
+    width: 65%;
+    height: 65%;
+    border: 2px solid #33c1e8;
+    background: rgba(255, 255, 255, 0.75);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    padding: 15px;
+    gap: 10px;
+}
+
+.blueprint-box span {
+    background: #dcdcdc;
+    display: block;
+}
+
+.blueprint-box span:first-child {
+    background: #33c1e8;
+    opacity: 0.85;
+}
+
+/* ===== ПОЛОСА ПРИНЦИПОВ ===== */
+.pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid #e0e0e0;
+    padding: 25px 0;
+    margin-bottom: 40px;
+    gap: 20px;
+}
+
+.pillar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: bold;
+    color: #666;
+}
+
+.pillar .num {
+    background: #999;
+    color: #fff;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.pillar.active .num {
+    background: #33c1e8;
+}
+
+.pillar.active {
+    color: #33c1e8;
+}
+
+/* ===== СЕКЦИИ ===== */
+.screen-section {
+    padding: 70px 0;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.screen-alt {
+    background: #f9f9f9;
+}
+
+.row-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    margin-top: 30px;
+}
+
+.about-box,
+.ceo-box {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 18px;
+}
+
+.placeholder-img {
+    width: 130px;
+    height: 110px;
+    background: #e5e5e5;
+    border: 1px solid #d5d5d5;
+    display: grid;
+    place-items: center;
+    color: #aaa;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.about-box p,
+.ceo-box p {
+    text-align: justify;
+    margin-bottom: 10px;
+}
+
+.ceo-box p {
+    font-style: italic;
+}
+
+.read-more {
+    display: inline-block;
+    font-weight: bold;
+    color: #555;
+    text-decoration: underline;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 45px;
+}
+
+.stat-card {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    padding: 25px 20px;
+    text-align: center;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 32px;
+    color: #33c1e8;
+    margin-bottom: 5px;
+}
+
+.stat-card span {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #888;
+}
+
+/* ===== 3 КОЛОНКИ ===== */
+.row-three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.col p {
+    text-align: justify;
+    margin-bottom: 12px;
+}
+
+.team-item {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.team-item .avatar {
+    width: 44px;
+    height: 44px;
+    background: #e5e5e5;
+    border: 1px solid #d5d5d5;
+}
+
+.team-item h4 {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+}
+
+.team-item p {
+    font-size: 11px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* ===== ПОРТФОЛИО ===== */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.project-card {
+    border: 1px solid #e0e0e0;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-thumb {
+    height: 170px;
+    background: #e5e5e5;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.project-thumb::after {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    border: 1px dashed #bbb;
+}
+
+.project-card:nth-child(2) .project-thumb {
+    background: #dceef4;
+}
+
+.project-card:nth-child(4) .project-thumb {
+    background: #dceef4;
+}
+
+.project-body {
+    padding: 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.project-body h4 {
+    font-size: 14px;
+    color: #555;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.project-body p {
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.project-tag {
+    font-size: 11px;
+    color: #33c1e8;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* ===== КЛИЕНТЫ И CTA ===== */
+.clients-logos {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 20px;
+    align-items: center;
+    justify-items: center;
+    padding: 25px 0 45px;
+}
+
+.client-logo {
+    width: 100px;
+    height: 65px;
+    background: #e5e5e5;
+    opacity: 0.85;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    font-size: 16px;
+    color: #999;
+    text-transform: uppercase;
+}
+
+.cta-banner {
+    background: #e5e5e5;
+    padding: 50px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.cta-banner h2 {
+    font-size: 26px;
+    font-weight: normal;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.cta-banner p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* ===== ПОДВАЛ ===== */
+.footer {
+    background: #666;
+    color: #ccc;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1.5fr;
+    gap: 35px;
+    padding: 40px 50px;
+}
+
+.footer h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 14px;
+    font-weight: bold;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.footer a {
+    color: #ddd;
+}
+
+.footer a:hover {
+    color: #33c1e8;
+}
+
+.footer .sitemap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.social-icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background-color: #33c1e8;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+/* Картинки соцсетей */
+.social-icon--tw { background-image: url('img/twitter.png'); }
+.social-icon--fb { background-image: url('img/facebook.png'); }
+.social-icon--gp { background-image: url('img/google-plus.png'); }
+.social-icon--v  { background-image: url('img/vimeo.png'); }
+.social-icon--yt { background-image: url('img/youtube.png'); }
+.social-icon--rss{ background-image: url('img/rss.png'); }
+
+.footer-logo {
+    text-align: right;
+    font-size: 20px;
+    color: #bbb;
+}
+
+.footer-logo small {
+    display: block;
+    font-size: 10px;
+    color: #aaa;
+    margin-top: 6px;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 900px) {
+    .hero-grid,
+    .row-two,
+    .row-three,
+    .projects-grid,
+    .stats-grid,
+    .pillars,
+    .cta-banner,
+    .footer {
+        grid-template-columns: 1fr;
+    }
+
+    .nav {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .clients-logos {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .footer-logo {
+        text-align: left;
+    }
+}
